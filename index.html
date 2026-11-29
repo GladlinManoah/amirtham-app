@@ -607,7 +607,13 @@ details.vtx small{display:block;font-size:11px;line-height:1.3}
 .pincross{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:34px;color:#E53935;text-shadow:0 0 3px #fff,0 0 6px #fff;pointer-events:none;z-index:500}
 .pinp{padding:8px 12px 14px;border-top:1px solid #DDD}
 .pind{font-weight:600;margin-bottom:4px}
-.rdsat{position:absolute;right:8px;top:8px;z-index:500}
+.rdtool{position:absolute;right:8px;top:8px;z-index:500;display:flex;flex-direction:column;gap:6px}
+.pinsv{position:relative;height:38vh;min-height:180px;border-bottom:2px solid #17485A}
+#pinsvm{position:absolute;inset:0}
+.pinsvt{position:absolute;left:8px;bottom:8px;z-index:5;background:rgba(0,0,0,.6);color:#fff;font-size:12px;padding:3px 8px;border-radius:8px}
+.rpq{margin:4px 10px;padding:8px 10px;border-radius:10px;background:#FFF8E1;border:1px solid #F0C36D}
+.rpq small{display:block;color:#555;margin:2px 0 6px}
+.rpq .row{display:flex;gap:6px;flex-wrap:wrap}
 .rdhl{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:6px 12px;font-size:13px;border-bottom:1px solid #EEE}
 .rdp{max-height:46vh;overflow:auto;padding:8px 10px 14px;border-top:1px solid #DDD}
 .rdhd{display:flex;align-items:center;gap:8px}
@@ -622,6 +628,23 @@ details.vtx small{display:block;font-size:11px;line-height:1.3}
 .rdli.on{background:#FFF3E0}
 .btn.on{outline:2px solid #1E66D0}
 .dmh-pl{margin:6px 0}
+/* app-0.18.1 (doc 41) */
+.tlr{border-bottom:1px solid #EEE;padding-bottom:4px;margin-bottom:4px}
+.tla{display:flex;gap:6px;flex-wrap:wrap;padding:0 4px}
+.tla .rtlf{flex:1}
+.tlg{margin:6px 0;border:1px solid #E3E8EC;border-radius:10px;padding:4px 8px}
+.tlg>summary{font-weight:600;padding:4px 0;cursor:pointer}
+.tlold{display:flex;flex-direction:column;gap:6px}
+.mmrow{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:0 0 6px;font-size:13px}
+.cvc{background:#FFF8EC}
+.cvr{display:flex;flex-wrap:wrap;gap:10px;align-items:baseline;margin-top:4px;font-size:15px}
+.cvr b{font-size:20px}
+.cvt{margin-left:auto;color:#6B3A1E;font-weight:600}
+.rpwrap{position:relative}
+.rpov .dmsh{position:absolute;top:6px;bottom:auto;left:6px;right:52px;max-height:34%;border-radius:12px;z-index:950}
+.rpov .dmsh-in{max-height:100%}
+.rpov .dmsh-hd{padding:6px 10px}
+.rdtool [hidden],.pinp [hidden],.pinsv[hidden],.rpq[hidden]{display:none!important}
 </style>
 </head>
 <body>
