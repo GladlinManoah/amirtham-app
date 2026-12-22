@@ -3,8 +3,9 @@
  * 0.14: CARTO வரைபடப் படங்களும் (am-tiles).
  * 0.10: வரைபடப் படங்கள் (OpenStreetMap / Esri satellite) + வீட்டுப் படங்கள் (Drive thumbnail) தனி cache-ல் — signal இல்லாத இடத்திலும் தெரிய.
  *       இவை பதிப்பு மாறினாலும் அழியாது (\"am-\" பெயர்); அளவு மீறினால் பழையவை நீக்கப்படும். */
-const CACHE = 'amirtham-app-0.20.2';   // npm run build நிரப்பும் (package.json பதிப்பு)
+const CACHE = 'amirtham-app-0.21.0';   // npm run build நிரப்பும் (package.json பதிப்பு)
 const TILES = 'am-tiles', PHOTOS = 'am-photos', TILE_MAX = 2500, PHOTO_MAX = 300;
+// 0.21: பில் PDF-ன் wasm, எழுத்துருக்கள் — பில் திரை முதலில் கேட்கும்போது மட்டும் இறங்கி 'am-bill-1'-ல் இருக்கும் (பதிப்பு மாறினாலும்); app திறப்பில் இறங்காது.
 const FILES = ['./', 'index.html', 'app.js', 'manifest.json', 'icon.svg', 'icon-192.png', 'icon-512.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => Promise.all(FILES.map(f => fetch(new Request(f, { cache: 'reload' })).then(r => { if (!r.ok) throw new Error(f + ' ' + r.status); return c.put(f, r); }))))
@@ -32,6 +33,7 @@ self.addEventListener('fetch', e => {
   if (/(^|\.)tile\.openstreetmap\.org$|^server\.arcgisonline\.com$|\.basemaps\.cartocdn\.com$/.test(u.hostname)) return cacheFirst(e, TILES, TILE_MAX);
   if (u.hostname === 'drive.google.com' && u.pathname === '/thumbnail') return cacheFirst(e, PHOTOS, PHOTO_MAX);
   if (u.origin !== location.origin) return;     // Firebase / Google அழைப்புகள் — நேரடியாக
+  if (/\/bill-(hb\.wasm|[rb]\.ttf)$/.test(u.pathname)) return cacheFirst(e, 'am-bill-1', 10);
   e.respondWith(caches.match(e.request, { ignoreSearch: true }).then(r => r || fetch(e.request).then(res => {
     const cp = res.clone(); caches.open(CACHE).then(c => c.put(e.request, cp)); return res;
   }).catch(() => caches.match('index.html'))));
