@@ -3,7 +3,7 @@
  * 0.14: CARTO வரைபடப் படங்களும் (am-tiles).
  * 0.10: வரைபடப் படங்கள் (OpenStreetMap / Esri satellite) + வீட்டுப் படங்கள் (Drive thumbnail) தனி cache-ல் — signal இல்லாத இடத்திலும் தெரிய.
  *       இவை பதிப்பு மாறினாலும் அழியாது (\"am-\" பெயர்); அளவு மீறினால் பழையவை நீக்கப்படும். */
-const CACHE = 'amirtham-app-0.21.1';   // npm run build நிரப்பும் (package.json பதிப்பு)
+const CACHE = 'amirtham-app-0.21.2';   // npm run build நிரப்பும் (package.json பதிப்பு)
 const TILES = 'am-tiles', PHOTOS = 'am-photos', TILE_MAX = 2500, PHOTO_MAX = 300;
 // 0.21: பில் PDF-ன் wasm, எழுத்துருக்கள் — பில் திரை முதலில் கேட்கும்போது மட்டும் இறங்கி 'am-bill-1'-ல் இருக்கும் (பதிப்பு மாறினாலும்); app திறப்பில் இறங்காது.
 const FILES = ['./', 'index.html', 'app.js', 'manifest.json', 'icon.svg', 'icon-192.png', 'icon-512.png'];
